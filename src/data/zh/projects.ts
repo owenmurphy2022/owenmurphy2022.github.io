@@ -10,7 +10,7 @@ export const PROJECTS_CONTENT: ProjectsContent = {
       summary:
         "为期两个月的项目，使用 AugMix 训练的 Wide ResNet 研究分布偏移下的模型置信度。",
       linkLabel: "GitHub / 代码",
-      linkHref: "https://github.com/olmurphy/dl-neurips-bound",
+      linkHref: "https://github.com/owenmurphy2022/dl-neurips-bound",
       linkTodo: false,
     },
     {
@@ -61,7 +61,7 @@ export const PROJECTS_CONTENT: ProjectsContent = {
         { name: "Yves B." },
       ],
       linkLabel: "GitHub / 代码",
-      linkHref: "https://github.com/olmurphy/BetterMe",
+      linkHref: "https://github.com/owenmurphy2022/BetterMe",
       linkTodo: false,
     },
   ],

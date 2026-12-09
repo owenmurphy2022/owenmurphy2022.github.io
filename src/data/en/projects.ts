@@ -37,7 +37,7 @@ export const PROJECTS_CONTENT: ProjectsContent = {
       summary:
         "A two-month project examining model confidence under distribution shift with AugMix-trained Wide ResNets.",
       linkLabel: "GitHub / Code",
-      linkHref: "https://github.com/olmurphy/dl-neurips-bound",
+      linkHref: "https://github.com/owenmurphy2022/dl-neurips-bound",
       linkTodo: false,
     },
     {
@@ -89,7 +89,7 @@ export const PROJECTS_CONTENT: ProjectsContent = {
         { name: "Yves B." },
       ],
       linkLabel: "GitHub / Code",
-      linkHref: "https://github.com/olmurphy/BetterMe",
+      linkHref: "https://github.com/owenmurphy2022/BetterMe",
       linkTodo: false,
     },
   ] satisfies readonly ProjectEntry[],

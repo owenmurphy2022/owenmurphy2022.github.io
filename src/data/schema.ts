@@ -45,7 +45,7 @@ export function buildGlobalGraph(lang: Locale = "en"): readonly JsonLdObject[] {
           ? "AI & Software Engineer; M.S. Computer Science Student"
           : "AI 与软件工程师；计算机科学硕士生",
       sameAs: [
-        "https://github.com/olmurphy",
+        "https://github.com/owenmurphy2022",
         "https://scholar.google.com/citations?user=A667B6MAAAAJ&hl=zh-CN",
         "https://www.linkedin.com/in/owenmurphy2022/",
         "https://www.youtube.com/@owenmurphy2022",

@@ -22,8 +22,8 @@ export const CONTACT_CONTENT: ContactContent = {
     },
     {
       label: "GitHub",
-      value: "github.com/olmurphy",
-      href: "https://github.com/olmurphy",
+      value: "github.com/owenmurphy2022",
+      href: "https://github.com/owenmurphy2022",
     },
     {
       label: "Google Scholar",

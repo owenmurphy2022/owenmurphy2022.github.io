@@ -17,7 +17,7 @@ export const PROFILE_LINKS: readonly Link[] = [
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=A667B6MAAAAJ&hl=zh-CN",
   },
-  { label: "GitHub", href: "https://github.com/olmurphy" },
+  { label: "GitHub", href: "https://github.com/owenmurphy2022" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/owenmurphy2022/" },
   { label: "CV (PDF)", href: "/Owen_Li_Murphy_Resume.pdf", todo: false },
 ];
@@ -54,7 +54,7 @@ export const SOCIAL_LINKS: readonly FooterLink[] = [
 /** Footer "Professional" column. */
 export const PROFESSIONAL_LINKS: readonly Link[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/owenmurphy2022/" },
-  { label: "GitHub", href: "https://github.com/olmurphy" },
+  { label: "GitHub", href: "https://github.com/owenmurphy2022" },
   {
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=A667B6MAAAAJ&hl=zh-CN",
