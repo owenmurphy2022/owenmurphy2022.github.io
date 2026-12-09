@@ -123,6 +123,15 @@ export const LIFE_CONTENT: LifeContent = {
   // Display order strictly follows the order of items in this array (no automatic sorting).
   photos: [
     {
+      date: "2026-12",
+      src: mediaUrl("life/everyday/chris-bday-ye-shanghai-december-2026.webp"),
+      alt: "Celebrating Chris's birthday over dinner at Ye Shanghai in Shanghai",
+      category: "everyday",
+      city: "Shanghai",
+      caption:
+        "Birthday dinner at Ye Shanghai for Chris, a friend from Move Crew who came to Shanghai for the marathon",
+    },
+    {
       date: "2026-11",
       src: mediaUrl("life/places/guanzhou-tower-2026-november.webp"),
       alt: "Standing in front of Canton Tower in Guangzhou",
@@ -170,6 +179,29 @@ export const LIFE_CONTENT: LifeContent = {
         text: "Daniel Kaijzer",
         href: "https://www.linkedin.com/in/danielkaijzer/",
       },
+    },
+    {
+      date: "2026-01",
+      src: mediaUrl("life/everyday/lafrench-tech-hackathon-jan-2026.webp"),
+      alt: "Building BetterMe at the La French Tech Shanghai Hackathon in Shanghai",
+      category: "everyday",
+      city: "Shanghai",
+      caption:
+        "Building BetterMe, an AI avatar master trainer for L'Oréal, at the La French Tech Shanghai Hackathon",
+      link: {
+        text: "La French Tech Shanghai Hackathon",
+        href: "https://www.frenchtechshanghai.com/upcoming-events/grow-ft-hackathon-2026/",
+      },
+    },
+    {
+      date: "2026-01",
+      src: mediaUrl(
+        "life/places/gavin-family-friends-jan-2026-shanghai-bund.webp",
+      ),
+      alt: "Along the Bund in Shanghai with Gavin, his family, and friends",
+      category: "places",
+      city: "Shanghai",
+      caption: "Along the Bund in Shanghai with Gavin, his family, and friends",
     },
     {
       date: "2025-07",

@@ -17,6 +17,12 @@ const photoTranslations: Record<
     link?: CaptionLink;
   }
 > = {
+  "Celebrating Chris's birthday over dinner at Ye Shanghai in Shanghai": {
+    alt: "在上海夜上海餐厅为 Chris 庆祝生日共进晚餐",
+    city: "上海",
+    caption:
+      "在夜上海餐厅为最近在 Move Crew 跑团认识、来上海跑马拉松的 Chris 庆生吃饭",
+  },
   "Standing in front of Canton Tower in Guangzhou": {
     alt: "在广州塔前的留影",
     city: "广州",
@@ -53,6 +59,21 @@ const photoTranslations: Record<
         href: "https://www.linkedin.com/in/danielkaijzer/",
       },
     },
+  "Building BetterMe at the La French Tech Shanghai Hackathon in Shanghai": {
+    alt: "在上海参加上海法国科技黑客松并开发 BetterMe",
+    city: "上海",
+    caption:
+      "参加上海法国科技黑客松，24 小时内为欧莱雅打造 AI 虚拟形象导师 BetterMe",
+    link: {
+      text: "上海法国科技黑客松",
+      href: "https://www.frenchtechshanghai.com/upcoming-events/grow-ft-hackathon-2026/",
+    },
+  },
+  "Along the Bund in Shanghai with Gavin, his family, and friends": {
+    alt: "与 Gavin、他的家人和朋友们在上海外滩合影",
+    city: "上海",
+    caption: "与 Gavin、他的家人和朋友们同游上海外滩",
+  },
   "Celebrating my birthday at a restaurant in Toronto": {
     alt: "在多伦多的一家餐厅庆祝生日",
     city: "多伦多",
