@@ -1,13 +1,13 @@
 // astro.config.mjs
-import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-import { FEATURES } from './src/config/features.ts';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import { FEATURES } from "./src/config/features.ts";
 
 export default defineConfig({
-  site: 'https://olmurphy.github.io',
+  site: "https://owenmurphy2022.github.io",
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'zh'],
+    defaultLocale: "en",
+    locales: ["en", "zh"],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -15,17 +15,25 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: 'en',
+        defaultLocale: "en",
         locales: {
-          en: 'en',
-          zh: 'zh-Hans',
+          en: "en",
+          zh: "zh-Hans",
         },
       },
       filter: (page) => {
-        const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
-        if (pathname === '/404' || pathname === '/zh/404') return false;
-        if (!FEATURES.showLabGroupPage && (pathname === '/group' || pathname === '/zh/group')) return false;
-        if (!FEATURES.showTeachingPage && (pathname === '/teaching' || pathname === '/zh/teaching')) return false;
+        const pathname = new URL(page).pathname.replace(/\/$/, "") || "/";
+        if (pathname === "/404" || pathname === "/zh/404") return false;
+        if (
+          !FEATURES.showLabGroupPage &&
+          (pathname === "/group" || pathname === "/zh/group")
+        )
+          return false;
+        if (
+          !FEATURES.showTeachingPage &&
+          (pathname === "/teaching" || pathname === "/zh/teaching")
+        )
+          return false;
         return true;
       },
     }),

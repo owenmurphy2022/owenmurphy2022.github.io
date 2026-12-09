@@ -1,9 +1,9 @@
-# olmurphy.github.io
+# owenmurphy2022.github.io
 
-[![Repo Size](https://img.shields.io/github/repo-size/olmurphy/olmurphy.github.io?style=for-the-badge&logo=github&label=Repo%20Size&color=1f4e79)](https://github.com/olmurphy/olmurphy.github.io)
-[![Deploy](https://img.shields.io/github/actions/workflow/status/olmurphy/olmurphy.github.io/deploy.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Deploy)](https://github.com/olmurphy/olmurphy.github.io/actions)
+[![Repo Size](https://img.shields.io/github/repo-size/olmurphy/owenmurphy2022.github.io?style=for-the-badge&logo=github&label=Repo%20Size&color=1f4e79)](https://github.com/olmurphy/owenmurphy2022.github.io)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/olmurphy/owenmurphy2022.github.io/deploy.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Deploy)](https://github.com/olmurphy/owenmurphy2022.github.io/actions)
 
-Personal academic & research website ([olmurphy.github.io](https://olmurphy.github.io)) built with Astro (EN / ZH).
+Personal academic & research website ([owenmurphy2022.github.io](https://owenmurphy2022.github.io)) built with Astro (EN / ZH).
 
 ## Commands
 

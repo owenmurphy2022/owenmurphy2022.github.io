@@ -17,7 +17,7 @@ export const SITE = {
   defaultTitle: "Owen Li Murphy — Machine Learning & Computational Biology",
   defaultDescription:
     "Personal academic website of Owen Li Murphy: deep learning, computational biology, and multi-agent systems.",
-  url: "https://olmurphy.github.io",
+  url: "https://owenmurphy2022.github.io",
   defaultOgImage: "/photo.jpg",
   defaultOgImageAlt: "Portrait of Owen Li Murphy",
 } as const;
