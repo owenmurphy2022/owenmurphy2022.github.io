@@ -38,7 +38,6 @@ export const PROJECTS_CONTENT: ProjectsContent = {
       statusTag: "即将举行 · 2027年1月",
       tags: ["XR / 空间计算", "人工智能"],
       summary: "计划参加在马萨诸塞州剑桥举行的 MIT 年度 XR 与空间计算黑客松。",
-      featureFlag: "showUpcomingMitRealityHack",
     },
     {
       title: "BetterMe",

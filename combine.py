@@ -9,9 +9,9 @@ from pathlib import Path
 # ==============================================================================
 INCLUDED_PATHS = [
     # --- 核心配置与工程文件 ---
-    "package.json",
-    "astro.config.mjs",
-    "tsconfig.json",
+    # "package.json",
+    # "astro.config.mjs",
+    # "tsconfig.json",
     # ".prettierrc.mjs",
     # "pnpm-workspace.yaml",
     # "cors.json",
@@ -19,14 +19,14 @@ INCLUDED_PATHS = [
 
     # --- 源码目录 ---
     "src/config",
-    # "src/i18n",
+    "src/i18n",
     # "src/layouts",
     "src/lib",
     # "src/styles",
-    # "src/pages",
+    "src/pages",
 
     # --- 组件细分 (也可以直接启用整行 "src/components") ---
-    # "src/components",
+    "src/components",
     # "src/components/layout",
     # "src/components/ui",
     # "src/components/sections/about",
@@ -48,11 +48,11 @@ INCLUDED_PATHS = [
     "src/data/schema.ts",
     "src/data/types.ts",
     "src/data/en",
-    # "src/data/zh",
+    "src/data/zh",
 
     # --- 其他目录 ---
     # "design",
-    "public",
+    # "public",
 ]
 
 # ==============================================================================

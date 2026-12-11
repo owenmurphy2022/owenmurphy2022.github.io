@@ -47,14 +47,14 @@ export const TIMELINE_CONTENT: TimelineContent = {
           category: "academic",
           planned: true,
         },
-        // {
-        //   date: "Aug 2027",
-        //   title: "Begin the in-person M.S. at Georgia Tech",
-        //   description:
-        //     "On-campus M.S. in Computer Science under the Research Thesis Track.",
-        //   category: "academic",
-        //   planned: true,
-        // },
+        {
+          date: "Jan 2027",
+          title: "Begin the in-person M.S. at Georgia Tech",
+          description:
+            "On-campus M.S. in Computer Science under the Research Thesis Track.",
+          category: "academic",
+          planned: true,
+        },
         {
           date: "Jan 2027",
           title: "MIT Reality Hack",
@@ -62,7 +62,6 @@ export const TIMELINE_CONTENT: TimelineContent = {
             "Participating in MIT's annual XR and spatial computing hackathon in Cambridge, MA.",
           category: "career",
           planned: true,
-          featureFlag: "showUpcomingMitRealityHack",
         },
         {
           date: "Jan 2027",

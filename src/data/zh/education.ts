@@ -4,14 +4,22 @@ export const EDUCATION_CONTENT: EducationContent = {
   title: "教育与工作经历",
   education: [
     {
+      degree: "计算机科学硕士（研究型论文方向）",
+      institution: "佐治亚理工学院",
+      institutionSuffix: "（校内）",
+      institutionHref: "https://www.gatech.edu/",
+      logoSrc: "/logos/gatech.webp",
+      period: "2027年1月起",
+    },
+    {
       degree: "计算机科学硕士（机器学习方向）",
       institution: "佐治亚理工学院",
       institutionSuffix: "（OMSCS）",
       institutionHref: "https://www.gatech.edu/",
       logoSrc: "/logos/gatech.webp",
-      period: "2025年秋季至今",
+      period: "2025年秋季 – 2026年12月",
       details:
-        "已完成：操作系统、交易机器学习、机器学习。正在修读：深度学习（CS 7643）。",
+        "已完成：操作系统、交易机器学习、机器学习、深度学习（CS 7643）。",
     },
     {
       degree: "汉语学习",
@@ -41,6 +49,7 @@ export const EDUCATION_CONTENT: EducationContent = {
     {
       role: "AI 与软件工程师",
       company: "Global Business AI (GBizAI)",
+      location: "中国上海",
       dates: "2026年8月至今",
       summary:
         "负责企业级多租户聊天机器人管理平台及大语言模型流式数据平面的架构设计。",
@@ -48,6 +57,7 @@ export const EDUCATION_CONTENT: EducationContent = {
     {
       role: "软件工程师",
       company: "IBM Consulting",
+      location: "美国纽约市",
       dates: "2022年6月 – 2025年9月",
       summary: "三年来负责高吞吐企业后端系统、分布式服务及机器学习算法集成。",
     },

@@ -104,7 +104,11 @@ const labels = UI[lang].labels;
 
   <h2>{labels.experience}</h2>
   {content.experience.map((exp) => (
-    <EntryItem title={exp.role} meta={exp.company} date={exp.dates}>
+    <EntryItem
+      title={exp.role}
+      meta={[exp.company, exp.location].filter(Boolean).join(" · ")}
+      date={exp.dates}
+    >
       <p class="small">{exp.summary}</p>
     </EntryItem>
   ))}

@@ -66,7 +66,6 @@ export const PROJECTS_CONTENT: ProjectsContent = {
       tags: ["XR / Spatial Computing", "AI"],
       summary:
         "Participating in MIT's annual XR and spatial computing hackathon in Cambridge, MA.",
-      featureFlag: "showUpcomingMitRealityHack",
     },
     {
       title: "BetterMe",

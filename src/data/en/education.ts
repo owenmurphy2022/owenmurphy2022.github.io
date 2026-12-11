@@ -11,6 +11,7 @@ export interface EducationEntry {
 export interface ExperienceEntry {
   role: string;
   company: string;
+  location: string;
   dates: string;
   summary: string;
 }
@@ -57,23 +58,23 @@ export interface EducationContent {
 export const EDUCATION_CONTENT: EducationContent = {
   title: "Education & Experience",
   education: [
-    // {
-    //   degree: "M.S. in Computer Science, Research Thesis Track (planned)",
-    //   institution: "Georgia Institute of Technology",
-    //   institutionSuffix: ", on campus",
-    //   institutionHref: "https://www.gatech.edu/",
-    //   logoSrc: "/logos/gatech.webp",
-    //   period: "beginning August 2027",
-    // },
+    {
+      degree: "M.S. in Computer Science, Research Thesis Track",
+      institution: "Georgia Institute of Technology",
+      institutionSuffix: ", on campus",
+      institutionHref: "https://www.gatech.edu/",
+      logoSrc: "/logos/gatech.webp",
+      period: "beginning Jan 2027",
+    },
     {
       degree: "M.S. in Computer Science, Machine Learning specialization",
       institution: "Georgia Institute of Technology",
       institutionSuffix: " (OMSCS)",
       institutionHref: "https://www.gatech.edu/",
       logoSrc: "/logos/gatech.webp",
-      period: "Fall 2025 – present",
+      period: "Fall 2025 – Dec 2026",
       details:
-        "Completed: Operating Systems, Machine Learning for Trading, Machine Learning. In progress: Deep Learning (CS 7643).",
+        "Completed: Operating Systems, Machine Learning for Trading, Machine Learning, Deep Learning (CS 7643).",
     },
     {
       degree: "Chinese Language Studies",
@@ -103,6 +104,7 @@ export const EDUCATION_CONTENT: EducationContent = {
     {
       role: "AI / Software Engineer",
       company: "Global Business AI (GBizAI)",
+      location: "Shanghai, China",
       dates: "Aug 2026 – Present",
       summary:
         "Architecting enterprise multi-tenant chatbot management platforms and LLM streaming data planes.",
@@ -110,6 +112,7 @@ export const EDUCATION_CONTENT: EducationContent = {
     {
       role: "Software Engineer",
       company: "IBM Consulting",
+      location: "New York, NY",
       dates: "June 2022 – Sept 2025",
       summary:
         "Developed high-throughput enterprise backend systems, distributed services, and machine-learning algorithm integrations over three years.",

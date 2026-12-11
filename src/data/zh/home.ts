@@ -40,10 +40,10 @@ export const HOME_CONTENT: HomeContent = {
   },
   newsHeading: "近期动态",
   newsItems: [
-    // {
-    //   date: "Aug 2027",
-    //   text: "Planning to begin the in-person M.S. in Computer Science (Research Thesis Track) at Georgia Tech.",
-    // },
+    {
+      date: "2027年1月",
+      text: "计划赴佐治亚理工学院攻读校内计算机科学硕士（研究型论文方向）。",
+    },
     {
       date: "2027年1月",
       text: "计划随 Global Business AI 赴拉斯维加斯参加 CES 展会，展示企业级 AI 平台。",

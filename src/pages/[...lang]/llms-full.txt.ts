@@ -83,7 +83,7 @@ export const GET: APIRoute = ({ params }) => {
     zh ? "## 工作经历" : "## Experience",
     ...content.education.experience.map(
       (exp) =>
-        `- **${exp.role}**, ${exp.company} (${exp.dates}) — ${exp.summary}`,
+        `- **${exp.role}**, ${exp.company}${exp.location ? ` (${exp.location})` : ""} (${exp.dates}) — ${exp.summary}`,
     ),
     "",
     zh ? "## 教学经历" : "## Teaching",
