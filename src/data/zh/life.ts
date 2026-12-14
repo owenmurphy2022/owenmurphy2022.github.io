@@ -128,6 +128,12 @@ const photoTranslations: Record<
     city: "华盛顿特区",
     caption: "与朋友们在华盛顿特区旅行",
   },
+  "Team Secret Santa gift exchange at the Astor Place office in New York City":
+    {
+      alt: "在纽约 Astor Place 办公室参加团队圣诞神秘礼物交换活动",
+      city: "纽约",
+      caption: "在纽约 Astor Place 办公室参加团队神秘圣诞老人交换礼物",
+    },
   "Ice skating at Rockefeller Center in New York City": {
     alt: "在纽约洛克菲勒中心滑冰",
     city: "纽约",

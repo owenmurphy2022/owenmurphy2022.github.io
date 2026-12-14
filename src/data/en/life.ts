@@ -288,6 +288,17 @@ export const LIFE_CONTENT: LifeContent = {
       caption: "Trip to Washington, D.C. with friends",
     },
     {
+      date: "2023-01",
+      src: mediaUrl(
+        "life/everyday/team-secret-santa-astor-office-2023-jan.webp",
+      ),
+      alt: "Team Secret Santa gift exchange at the Astor Place office in New York City",
+      category: "everyday",
+      city: "New York City",
+      caption:
+        "Team Secret Santa gift exchange at the Astor Place office in NYC",
+    },
+    {
       date: "2022-12",
       src: mediaUrl("life/places/ice-skating-rockefeller-2022-dec.webp"),
       alt: "Ice skating at Rockefeller Center in New York City",
