@@ -45,10 +45,6 @@ export const HOME_CONTENT: HomeContent = {
       text: "计划赴佐治亚理工学院攻读校内计算机科学硕士（研究型论文方向）。",
     },
     {
-      date: "2027年1月",
-      text: "计划随 Global Business AI 赴拉斯维加斯参加 CES 展会，展示企业级 AI 平台。",
-    },
-    {
       date: "2026年11月",
       text: "正在准备计算机科学与计算生物学方向的研究生申请。",
     },

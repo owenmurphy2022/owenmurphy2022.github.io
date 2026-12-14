@@ -63,14 +63,6 @@ export const TIMELINE_CONTENT: TimelineContent = {
           category: "career",
           planned: true,
         },
-        {
-          date: "Jan 2027",
-          title: "CES in Las Vegas",
-          description:
-            "Attending with Global Business AI to showcase the company's AI platform.",
-          category: "career",
-          planned: true,
-        },
       ],
     },
     {

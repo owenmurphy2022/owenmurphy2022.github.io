@@ -27,8 +27,6 @@ const titles: Record<string, string> = {
   "MIT Reality Hack": "MIT Reality Hack",
   "Begin the in-person M.S. at Georgia Tech":
     "赴佐治亚理工学院攻读校内计算机科学硕士",
-
-  "CES in Las Vegas": "拉斯维加斯 CES 展会",
   "Preparing Masters applications": "准备硕士项目申请",
   "Joined Global Business AI in Shanghai": "加入上海 Global Business AI",
   "Visiting researcher at SIMIS & NeurIPS 2026 submission":
@@ -63,8 +61,6 @@ const descriptions: Record<string, string> = {
     "计划参加在马萨诸塞州剑桥举行的 MIT 年度 XR 与空间计算黑客松。",
   "On-campus M.S. in Computer Science under the Research Thesis Track.":
     "攻读佐治亚理工学院校内研究型论文方向计算机科学硕士。",
-  "Attending with Global Business AI to showcase the company's AI platform.":
-    "随 Global Business AI 参展，展示公司的 AI 平台。",
   "Applying to masters programs in computer science and computational biology.":
     "申请计算机科学与计算生物学硕士项目。",
   "AI and software engineer, architecting enterprise multi-tenant chatbot management platforms and LLM streaming data planes.":

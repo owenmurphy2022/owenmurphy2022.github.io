@@ -46,10 +46,6 @@ export const HOME_CONTENT: HomeContent = {
       text: "Planning to begin the in-person M.S. in Computer Science (Research Thesis Track) at Georgia Tech.",
     },
     {
-      date: "Jan 2027",
-      text: "Attending CES in Las Vegas with Global Business AI to showcase our AI platform.",
-    },
-    {
       date: "Nov 2026",
       text: "Preparing M.S. applications in computer science and computational biology.",
     },
