@@ -98,6 +98,11 @@ const photoTranslations: Record<
     city: "阿灵顿",
     caption: "在老城与朋友们共进晚餐",
   },
+  "Visiting Yongzuo Temple (Twin Pagoda Temple) in Taiyuan with Yiran Xu": {
+    alt: "与徐怡然在太原游览永祚寺（双塔寺）",
+    city: "太原",
+    caption: "与徐怡然同游太原标志性景观永祚寺（双塔寺）——文峰塔与宣文塔",
+  },
   "View along the Great Wall of China winding over green mountain ridges near Beijing":
     {
       alt: "北京附近蜿蜒于青山之上的长城景色",
@@ -123,6 +128,13 @@ const photoTranslations: Record<
     city: "拉斯维加斯",
     caption: "在拉斯维加斯体验卡丁车",
   },
+  "Taking the Washington State Ferry from Seattle to Bainbridge Island across Puget Sound":
+    {
+      alt: "从西雅图乘坐华盛顿州立渡轮横渡普吉特海湾前往班布里奇岛",
+      city: "西雅图",
+      caption:
+        "乘坐西雅图最具代表性的华盛顿州立渡轮航线，横渡普吉特海湾前往班布里奇岛",
+    },
   "Trip to Washington, D.C. with friends": {
     alt: "与朋友们在华盛顿特区旅行",
     city: "华盛顿特区",

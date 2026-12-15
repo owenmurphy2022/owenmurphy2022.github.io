@@ -244,6 +244,15 @@ export const LIFE_CONTENT: LifeContent = {
       caption: "Dinner with friends in Old Town",
     },
     {
+      date: "2024-09",
+      src: mediaUrl("life/places/two-tower-taiyuan-2024-sept-with-yiran.webp"),
+      alt: "Visiting Yongzuo Temple (Twin Pagoda Temple) in Taiyuan with Yiran Xu",
+      category: "places",
+      city: "Taiyuan",
+      caption:
+        "Visiting Yongzuo Temple (Twin Pagoda Temple) — featuring the Wenfeng and Xuanwen Pagodas, Taiyuan's iconic landmarks — with Yiran Xu",
+    },
+    {
       date: "2024-08",
       src: mediaUrl("life/places/great-wall-of-china-aug-2025.webp"),
       alt: "View along the Great Wall of China winding over green mountain ridges near Beijing",
@@ -278,6 +287,17 @@ export const LIFE_CONTENT: LifeContent = {
       category: "active",
       city: "Las Vegas",
       caption: "Go-karting at Las Vegas Superkarts",
+    },
+    {
+      date: "2023-10",
+      src: mediaUrl(
+        "life/places/ship-ride-to-bainbridge-island-from-seattle-2023-oct.webp",
+      ),
+      alt: "Taking the Washington State Ferry from Seattle to Bainbridge Island across Puget Sound",
+      category: "places",
+      city: "Seattle",
+      caption:
+        "Crossing Puget Sound on Seattle's iconic Washington State Ferry route to Bainbridge Island",
     },
     {
       date: "2023-04",
