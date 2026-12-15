@@ -135,6 +135,13 @@ const photoTranslations: Record<
       caption:
         "乘坐西雅图最具代表性的华盛顿州立渡轮航线，横渡普吉特海湾前往班布里奇岛",
     },
+  "First omakase sushi dinner at Shiki Omakase in New York City with work friends":
+    {
+      alt: "在纽约 Shiki 厨师发办与同事一起体验人生第一次无菜单料理",
+      city: "纽约",
+      caption:
+        "在纽约 Shiki Omakase 与同事聚餐，人生第一次吃厨师发办寿司，非常惊艳，8 贯左右大约花了 70 美元",
+    },
   "Trip to Washington, D.C. with friends": {
     alt: "与朋友们在华盛顿特区旅行",
     city: "华盛顿特区",
@@ -151,6 +158,19 @@ const photoTranslations: Record<
     city: "纽约",
     caption: "在纽约洛克菲勒中心滑冰",
   },
+  "Visiting One World Trade Center while exploring New York City with roommates":
+    {
+      alt: "刚搬到纽约不久时与室友一起在世贸中心一号大楼附近探索城市",
+      city: "纽约",
+      caption: "刚来纽约不久，和当时的室友一起在世贸中心一号大楼附近探索城市",
+    },
+  "Shooting an AR-15 for the first time in Hallsville, Texas with my college roommate and his dad":
+    {
+      alt: "在德克萨斯州霍尔斯维尔与大学室友及其父亲一起第一次体验射击 AR-15 步枪",
+      city: "霍尔斯维尔",
+      caption:
+        "夏天去当时大学室友的家乡德州霍尔斯维尔做客，跟着他和他的父亲第一次体验射击 AR-15 步枪，亲身体验了一把果然令人格外兴奋",
+    },
 };
 
 export const LIFE_CONTENT: LifeContent = {

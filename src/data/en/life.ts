@@ -300,6 +300,17 @@ export const LIFE_CONTENT: LifeContent = {
         "Crossing Puget Sound on Seattle's iconic Washington State Ferry route to Bainbridge Island",
     },
     {
+      date: "2023-07",
+      src: mediaUrl(
+        "life/everyday/shiki-omakase-nyc-work-friends-2023-july.webp",
+      ),
+      alt: "First omakase sushi dinner at Shiki Omakase in New York City with work friends",
+      category: "everyday",
+      city: "New York City",
+      caption:
+        "My very first omakase sushi experience at Shiki Omakase in NYC with work friends — an incredible meal of about 8 pieces for roughly $70",
+    },
+    {
       date: "2023-04",
       src: mediaUrl("life/places/friends-trip-dc-2023-april.webp"),
       alt: "Trip to Washington, D.C. with friends",
@@ -325,6 +336,24 @@ export const LIFE_CONTENT: LifeContent = {
       category: "active",
       city: "New York City",
       caption: "Ice skating at Rockefeller Center in NYC",
+    },
+    {
+      date: "2022-06",
+      src: mediaUrl("life/places/one-world-trace-center-2022-jun.webp"),
+      alt: "Visiting One World Trade Center while exploring New York City with roommates",
+      category: "places",
+      city: "New York City",
+      caption:
+        "Exploring New York City around One World Trade Center with my roommates shortly after moving to the city",
+    },
+    {
+      date: "2020-08",
+      src: mediaUrl("life/everyday/ar-15-hallsville-texas-2020-august.webp"),
+      alt: "Shooting an AR-15 for the first time in Hallsville, Texas with my college roommate and his dad",
+      category: "everyday",
+      city: "Hallsville",
+      caption:
+        "Shooting an AR-15 for the very first time while visiting my college roommate's hometown of Hallsville, Texas — taught by him and his dad, and an unforgettable adrenaline rush",
     },
   ] satisfies readonly LifePhoto[],
 } as const;
