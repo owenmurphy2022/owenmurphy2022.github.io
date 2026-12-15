@@ -34,6 +34,30 @@ export const PROJECTS_CONTENT: ProjectsContent = {
   ],
   hackathons: [
     {
+      title: "HackGT 14",
+      statusTag: "即将举行 · 预计2027年9月下旬",
+      tags: ["全栈开发", "人工智能"],
+      summary:
+        "计划参加在佐治亚州亚特兰大 Klaus 高级计算大楼举办的佐治亚理工学院旗舰年度黑客松。",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
+      title: "HackMIT 2027",
+      statusTag: "即将举行 · 预计2027年9月中旬",
+      tags: ["软硬件开发", "人工智能"],
+      summary:
+        "计划参加在马萨诸塞州剑桥举办的 MIT 旗舰年度黑客松，与上千名开发者共同完成周末黑客松挑战。",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
+      title: "Hacklytics 2027: Digital Bloom",
+      statusTag: "即将举行 · 2027年2月26–28日",
+      tags: ["数据科学", "人工智能", "MLH"],
+      summary:
+        "计划参加由 Data Science @ Georgia Tech (DS@GT) 与 MLH 联合主办的 36 小时数据科学与 AI 线下黑客松（亚特兰大 Klaus 高级计算大楼）。",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
       title: "MIT Reality Hack",
       statusTag: "即将举行 · 2027年1月",
       tags: ["XR / 空间计算", "人工智能"],

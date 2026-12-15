@@ -3,6 +3,9 @@ import type { TimelineContent } from "../en/timeline";
 
 const dates: Record<string, string> = {
   "After the M.S.": "硕士毕业后",
+  "Late Sep 2027": "预计2027年9月下旬",
+  "Mid-Sep 2027": "预计2027年9月中旬",
+  "Feb 26–28, 2027": "2027年2月26–28日",
   "Jan 2027": "2027年1月",
   "Nov 2026": "2026年11月",
   "Aug 10, 2026": "2026年8月10日",
@@ -24,6 +27,9 @@ const dates: Record<string, string> = {
 const titles: Record<string, string> = {
   "Ph.D. in computer science or computational biology":
     "攻读计算机科学或计算生物学博士",
+  "HackGT 14": "HackGT 14",
+  "HackMIT 2027": "HackMIT 2027",
+  "Hacklytics 2027: Digital Bloom": "Hacklytics 2027: Digital Bloom",
   "MIT Reality Hack": "MIT Reality Hack",
   "Begin the in-person M.S. at Georgia Tech":
     "赴佐治亚理工学院攻读校内计算机科学硕士",
@@ -57,6 +63,12 @@ const titles: Record<string, string> = {
 const descriptions: Record<string, string> = {
   "The next step: research on reliable deep learning and deep learning for biology.":
     "下一步将开展可靠深度学习与生物学深度学习研究。",
+  "Participating in Georgia Tech's flagship annual hackathon at the Klaus Advanced Computing Building in Atlanta, GA.":
+    "计划参加在佐治亚州亚特兰大 Klaus 高级计算大楼举办的佐治亚理工学院旗舰年度黑客松。",
+  "Participating in MIT's flagship annual weekend hackathon in Cambridge, MA.":
+    "计划参加在马萨诸塞州剑桥举办的 MIT 旗舰年度周末黑客松。",
+  "Participating in Georgia Tech's 36-hour data science and AI hackathon hosted by DS@GT and MLH in Atlanta, GA.":
+    "计划参加在亚特兰大举办的佐治亚理工学院 36 小时数据科学与 AI 黑客松（由 DS@GT 与 MLH 联合主办）。",
   "Participating in MIT's annual XR and spatial computing hackathon in Cambridge, MA.":
     "计划参加在马萨诸塞州剑桥举行的 MIT 年度 XR 与空间计算黑客松。",
   "On-campus M.S. in Computer Science under the Research Thesis Track.":

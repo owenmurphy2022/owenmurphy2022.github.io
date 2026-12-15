@@ -48,6 +48,33 @@ export const TIMELINE_CONTENT: TimelineContent = {
           planned: true,
         },
         {
+          date: "Late Sep 2027",
+          title: "HackGT 14",
+          description:
+            "Participating in Georgia Tech's flagship annual hackathon at the Klaus Advanced Computing Building in Atlanta, GA.",
+          category: "career",
+          planned: true,
+          featureFlag: "showUpcomingHackathons",
+        },
+        {
+          date: "Mid-Sep 2027",
+          title: "HackMIT 2027",
+          description:
+            "Participating in MIT's flagship annual weekend hackathon in Cambridge, MA.",
+          category: "career",
+          planned: true,
+          featureFlag: "showUpcomingHackathons",
+        },
+        {
+          date: "Feb 26–28, 2027",
+          title: "Hacklytics 2027: Digital Bloom",
+          description:
+            "Participating in Georgia Tech's 36-hour data science and AI hackathon hosted by DS@GT and MLH in Atlanta, GA.",
+          category: "career",
+          planned: true,
+          featureFlag: "showUpcomingHackathons",
+        },
+        {
           date: "Jan 2027",
           title: "Begin the in-person M.S. at Georgia Tech",
           description:

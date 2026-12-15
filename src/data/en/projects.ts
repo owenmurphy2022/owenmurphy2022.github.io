@@ -61,6 +61,30 @@ export const PROJECTS_CONTENT: ProjectsContent = {
   ] satisfies readonly ProjectEntry[],
   hackathons: [
     {
+      title: "HackGT 14",
+      statusTag: "Upcoming · Late Sep 2027",
+      tags: ["Full-stack", "AI"],
+      summary:
+        "Planning to participate in Georgia Tech's flagship annual hackathon at the Klaus Advanced Computing Building in Atlanta, GA.",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
+      title: "HackMIT 2027",
+      statusTag: "Upcoming · Mid-Sep 2027",
+      tags: ["Software & Hardware", "AI"],
+      summary:
+        "Planning to participate in MIT's flagship annual hackathon in Cambridge, MA, bringing together over 1,000 builders over a weekend.",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
+      title: "Hacklytics 2027: Digital Bloom",
+      statusTag: "Upcoming · Feb 26–28, 2027",
+      tags: ["Data Science", "AI", "MLH"],
+      summary:
+        "Georgia Tech's annual 36-hour data science and AI hackathon hosted by DS@GT and MLH at the Klaus Advanced Computing Building in Atlanta, GA.",
+      featureFlag: "showUpcomingHackathons",
+    },
+    {
       title: "MIT Reality Hack",
       statusTag: "Upcoming · Jan 2027",
       tags: ["XR / Spatial Computing", "AI"],
