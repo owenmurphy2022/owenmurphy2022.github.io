@@ -185,8 +185,13 @@ export const TIMELINE_CONTENT: TimelineContent = {
             "Started the OMSCS program with a Machine Learning specialization (Operating Systems, Machine Learning for Trading, Machine Learning, and Deep Learning).",
           category: "academic",
         },
+      ],
+    },
+    {
+      year: "2024",
+      events: [
         {
-          date: "Aug 2025",
+          date: "Aug 2024",
           title: "Returned to China for the first time since being adopted",
           description:
             "Traveled to Beijing to study Chinese intensively at Beijing Language and Culture University (北京语言大学).",
