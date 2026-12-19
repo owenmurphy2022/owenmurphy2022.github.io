@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ params }) => {
   const allPapers = [
     ...content.publications.published,
     ...content.publications.underReview,
+    ...content.publications.manuscripts,
     ...content.publications.inProgress,
     ...content.publications.talks,
   ];

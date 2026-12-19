@@ -117,6 +117,7 @@ export const UI: Record<Locale, UiStrings> = {
       publications: "Publications",
       educationExperience: "Education & Experience",
       team: "Team:",
+      publicationsManuscripts: "Manuscripts & preprints",
     },
   },
   zh: {
@@ -209,6 +210,7 @@ export const UI: Record<Locale, UiStrings> = {
       publications: "论文发表",
       educationExperience: "教育与工作经历",
       team: "团队：",
+      publicationsManuscripts: "手稿与预印本",
     },
   },
 };

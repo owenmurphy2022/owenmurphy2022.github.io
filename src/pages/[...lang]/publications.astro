@@ -65,6 +65,15 @@ const labels = UI[lang].labels;
     </>
   )}
 
+  {content.manuscripts.length > 0 && (
+    <>
+      <h2>{labels.publicationsManuscripts}</h2>
+      {content.manuscripts.map((paper) => (
+        <PublicationItem entry={paper} />
+      ))}
+    </>
+  )}
+
   {content.inProgress.length > 0 && (
     <>
       <h2>{labels.publicationsProgress}</h2>

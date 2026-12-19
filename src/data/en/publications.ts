@@ -17,6 +17,7 @@ export interface PublicationsContent {
   subtitle: string;
   published: readonly PublicationEntry[];
   underReview: readonly PublicationEntry[];
+  manuscripts: readonly PublicationEntry[];
   inProgress: readonly PublicationEntry[];
   talks: readonly PublicationEntry[];
 }
@@ -25,14 +26,15 @@ export const PUBLICATIONS_CONTENT: PublicationsContent = {
   title: "Publications",
   subtitle: "Papers, preprints, and works in progress.",
   published: [],
-  underReview: [
+  underReview: [],
+  manuscripts: [
     {
       title: "Multi-agent swarm governance via multi-task peer prediction",
-      venue: "Submitted to NeurIPS 2026",
+      venue: "Manuscript",
       coAuthors: "with SIMIS & Fudan/Tsinghua collaborators",
       summary:
         "Governance of AI agent swarms using multi-task peer prediction and Knowledge-Free Correlated Agreement.",
-      status: "Under review",
+      status: "Manuscript",
       tags: ["Game theory", "Mechanism design", "Multi-agent systems"],
     },
   ] satisfies readonly PublicationEntry[],

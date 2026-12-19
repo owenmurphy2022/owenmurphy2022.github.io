@@ -48,6 +48,10 @@ export const GET: APIRoute = ({ params }) => {
       (p) =>
         `- **${p.title}** (${p.venue}) — ${p.summary} [${p.tags.join(", ")}]`,
     ),
+    ...content.publications.manuscripts.map(
+      (p) =>
+        `- **${p.title}** (${p.venue}) — ${p.summary} [${p.tags.join(", ")}]`,
+    ),
     "",
     zh ? "### 进行中" : "### In Progress",
     ...content.publications.inProgress.map(
