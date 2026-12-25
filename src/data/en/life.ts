@@ -124,6 +124,18 @@ export const LIFE_CONTENT: LifeContent = {
   photos: [
     {
       date: "2026-12",
+      src: mediaUrl(
+        "life/everyday/last-meal-in-shanghai-with-friends-before-masters-start-in-gatech-2026-12.webp",
+      ),
+      alt: "Farewell dinner at Yeli Xiali with friends from Move Crew before leaving Shanghai for Georgia Tech in Atlanta",
+      category: "everyday",
+      city: "Shanghai",
+      caption:
+        "Farewell dinner at Yeli Xiali with friends from Move Crew before leaving Shanghai to head back to Atlanta for my master's at Georgia Tech",
+    },
+
+    {
+      date: "2026-12",
       src: mediaUrl("life/everyday/chris-bday-ye-shanghai-december-2026.webp"),
       alt: "Celebrating Chris's birthday over dinner at Ye Shanghai in Shanghai",
       category: "everyday",

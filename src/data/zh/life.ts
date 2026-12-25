@@ -17,6 +17,13 @@ const photoTranslations: Record<
     link?: CaptionLink;
   }
 > = {
+  "Farewell dinner at Yeli Xiali with friends from Move Crew before leaving Shanghai for Georgia Tech in Atlanta":
+    {
+      alt: "离开上海前往亚特兰大继续读书前，与 Move Crew 跑团朋友们在耶里夏丽聚餐",
+      city: "上海",
+      caption:
+        "离开上海回亚特兰大继续读书前，和在 Move Crew 跑团认识的朋友们一起在耶里夏丽聚会吃饭",
+    },
   "Celebrating Chris's birthday over dinner at Ye Shanghai in Shanghai": {
     alt: "在上海夜上海餐厅为 Chris 庆祝生日共进晚餐",
     city: "上海",
