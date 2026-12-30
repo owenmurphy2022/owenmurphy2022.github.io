@@ -15,102 +15,279 @@ export function getStaticPaths() {
 const { lang } = Astro.props as { lang: Locale };
 const content = getContent(lang).publications;
 const labels = UI[lang].labels;
+const papers = [
+  ...content.published,
+  ...content.underReview,
+  ...content.manuscripts,
+  ...content.inProgress,
+  ...content.talks,
+];
+const sortedPapers = [...papers].sort(
+  (a, b) => b.citations - a.citations || b.dateSort.localeCompare(a.dateSort),
+);
+const citationCounts = papers
+  .map((paper) => paper.citations)
+  .sort((a, b) => b - a);
+const metrics = {
+  total: citationCounts.reduce((sum, citations) => sum + citations, 0),
+  hIndex: citationCounts.reduce(
+    (hIndex, citations, index) => (citations >= index + 1 ? index + 1 : hIndex),
+    0,
+  ),
+  i10Index: citationCounts.filter((citations) => citations >= 10).length,
+};
+const scholarUrl = `https://scholar.google.com/citations?user=A667B6MAAAAJ&hl=${lang === "zh" ? "zh-CN" : "en"}`;
+const resultLabel = labels.publicationsShowing
+  .replace("{count}", String(papers.length))
+  .replace("{total}", String(papers.length));
 ---
 
 <BaseLayout
   lang={lang}
-  title={
-    lang === "en" ? `Publications — ${SITE.name}` : `论文发表 — ${SITE.name}`
-  }
-  description={
-    lang === "en"
-      ? "Papers, preprints, and works in progress by Owen Li Murphy."
-      : "Owen Li Murphy 已发表论文、预印本与进行中的研究成果。"
-  }
+  title={`${content.title} — ${SITE.name}`}
+  description={content.subtitle}
   jsonLd={buildPublicationsJsonLd(lang)}
 >
-  {content.published.length > 0 && (
-    <>
-      <div class="pub-header">
-        <div>
-          <h1>{content.title}</h1>
-          <p class="muted">{content.subtitle}</p>
-        </div>
-        <a
-          href={localePath(lang, "/references.bib")}
-          download="references.bib"
-          class="bibtex-master-btn small"
-        >
-          {labels.publicationsBibtex}
-        </a>
+  <div class="pub-top">
+    <h1>{content.title}</h1>
+    <a
+      href={localePath(lang, "/references.bib")}
+      download="references.bib"
+      class="bibtex-master-btn"
+    >
+      {labels.publicationsBibtex}
+    </a>
+  </div>
+
+  <p class="pub-intro">
+    {content.subtitle}{" "}
+    <a href={scholarUrl} target="_blank" rel="noopener noreferrer">
+      {labels.publicationsScholarProfile}
+    </a>
+    .
+  </p>
+
+  <section class="metrics-card" aria-label={labels.publicationsTotalCitations}>
+    <div class="metrics-row">
+      <div class="metric-item">
+        <strong>
+          {metrics.total.toLocaleString(lang === "zh" ? "zh-CN" : "en-US")}
+        </strong>
+        <span>{labels.publicationsTotalCitations}</span>
       </div>
-    </>
-  )}
+      <div class="metric-item">
+        <strong>{metrics.hIndex}</strong>
+        <span>{labels.publicationsHIndex}</span>
+      </div>
+      <div class="metric-item">
+        <strong>{metrics.i10Index}</strong>
+        <span>{labels.publicationsI10Index}</span>
+      </div>
+    </div>
+    <div class="metrics-sub">
+      <span>{labels.publicationsMetricsNote}</span>
+      <a href={scholarUrl} target="_blank" rel="noopener noreferrer">
+        {labels.publicationsScholarLink}
+      </a>
+    </div>
+  </section>
 
-  {content.published.length > 0 && (
-    <>
-      <h2>{labels.publicationsPublished}</h2>
-      {content.published.map((paper) => (
-        <PublicationItem entry={paper} />
-      ))}
-    </>
-  )}
+  <div
+    class="filter-pills"
+    id="category-pills"
+    role="group"
+    aria-label={labels.publicationsFilterAria}
+  >
+    <button type="button" class="chip" data-cat="all" aria-pressed="true">
+      {labels.publicationsAllCategories}
+    </button>
+    {content.categories.map((category) => (
+      <button
+        type="button"
+        class="chip"
+        data-cat={category.id}
+        aria-pressed="false"
+      >
+        {category.label}
+      </button>
+    ))}
+  </div>
 
-  {content.underReview.length > 0 && (
-    <>
-      <h2>{labels.publicationsReview}</h2>
-      {content.underReview.map((paper) => (
-        <PublicationItem entry={paper} />
-      ))}
-    </>
-  )}
+  <div class="controls-row">
+    <div class="search-box">
+      <svg
+        class="search-icon"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="8.5" cy="8.5" r="5.75"></circle>
+        <path d="M13 13l4.2 4.2" stroke-linecap="round"></path>
+      </svg>
+      <input
+        type="search"
+        id="paper-search"
+        class="search-input"
+        autocomplete="off"
+        placeholder={labels.publicationsSearchPlaceholder}
+        aria-label={labels.publicationsSearchAria}
+      />
+      <button
+        type="button"
+        class="search-clear"
+        id="search-clear"
+        aria-label={labels.publicationsClearSearch}
+        hidden
+      >
+        ×
+      </button>
+    </div>
+    <select
+      id="paper-sort"
+      class="sort-select"
+      aria-label={labels.publicationsSortAria}
+    >
+      <option value="cited">{labels.publicationsSortCited}</option>
+      <option value="newest">{labels.publicationsSortNewest}</option>
+      <option value="oldest">{labels.publicationsSortOldest}</option>
+    </select>
+  </div>
 
-  {content.manuscripts.length > 0 && (
-    <>
-      <h2>{labels.publicationsManuscripts}</h2>
-      {content.manuscripts.map((paper) => (
-        <PublicationItem entry={paper} />
-      ))}
-    </>
-  )}
+  <p
+    class="status-line"
+    id="paper-status"
+    data-showing={labels.publicationsShowing}
+    aria-live="polite"
+  >
+    {resultLabel}
+  </p>
 
-  {content.inProgress.length > 0 && (
-    <>
-      <h2>{labels.publicationsProgress}</h2>
-      {content.inProgress.map((paper) => (
-        <PublicationItem entry={paper} />
-      ))}
-    </>
-  )}
-
-  {content.talks.length > 0 && (
-    <>
-      <h2>{labels.publicationsTalks}</h2>
-      {content.talks.map((talk) => (
-        <PublicationItem entry={talk} />
-      ))}
-    </>
-  )}
+  <div class="paper-list" id="paper-list">
+    {sortedPapers.map((paper) => (
+      <PublicationItem entry={paper} lang={lang} labels={labels} />
+    ))}
+    <div class="empty-state" id="empty-state" hidden>
+      {labels.publicationsEmpty}
+    </div>
+  </div>
 </BaseLayout>
 
+<script>
+  const list = document.querySelector<HTMLElement>("#paper-list");
+  const status = document.querySelector<HTMLElement>("#paper-status");
+  const search = document.querySelector<HTMLInputElement>("#paper-search");
+  const clear = document.querySelector<HTMLButtonElement>("#search-clear");
+  const sort = document.querySelector<HTMLSelectElement>("#paper-sort");
+  const empty = document.querySelector<HTMLElement>("#empty-state");
+  const categoryPills = document.querySelector<HTMLElement>("#category-pills");
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>(".paper-card"),
+  );
+  const locale = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
+  const strings = {
+    showing: status?.dataset.showing ?? "",
+  };
+  const total = cards.length;
+  let activeCategory = "all";
+
+  function render() {
+    const query = search?.value.trim().toLocaleLowerCase(locale) ?? "";
+    const visible = cards.filter((card) => {
+      const categories = card.dataset.categories?.split(" ") ?? [];
+      const matchesCategory =
+        activeCategory === "all" || categories.includes(activeCategory);
+      const matchesQuery = (card.dataset.search ?? "")
+        .toLocaleLowerCase(locale)
+        .includes(query);
+      return matchesCategory && matchesQuery;
+    });
+
+    visible.sort((a, b) => {
+      const citations =
+        Number(b.dataset.citations) - Number(a.dataset.citations);
+      const date = (b.dataset.date ?? "").localeCompare(a.dataset.date ?? "");
+      if (sort?.value === "newest") return date;
+      if (sort?.value === "oldest") return -date;
+      return citations || date;
+    });
+
+    visible.forEach((card) => {
+      card.hidden = false;
+      list?.append(card);
+    });
+    cards
+      .filter((card) => !visible.includes(card))
+      .forEach((card) => {
+        card.hidden = true;
+      });
+
+    if (status) {
+      status.textContent = strings.showing
+        .replace("{count}", String(visible.length))
+        .replace("{total}", String(total));
+    }
+    if (empty) empty.hidden = visible.length > 0;
+    if (clear && search) clear.hidden = search.value.length === 0;
+  }
+
+  categoryPills?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>("[data-cat]");
+    if (!button) return;
+    activeCategory = button.dataset.cat ?? "all";
+    categoryPills.querySelectorAll("[data-cat]").forEach((pill) => {
+      pill.setAttribute("aria-pressed", String(pill === button));
+    });
+    render();
+  });
+
+  search?.addEventListener("input", render);
+  sort?.addEventListener("change", render);
+  clear?.addEventListener("click", () => {
+    if (!search) return;
+    search.value = "";
+    search.focus();
+    render();
+  });
+
+  render();
+</script>
+
 <style>
-  .pub-header {
+  .pub-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .pub-top h1 {
+    margin: 0;
+  }
+
+  .pub-intro {
+    margin: 8px 0 20px;
+    color: var(--color-text);
+    font-size: 1.02rem;
+    max-width: 68ch;
   }
 
   .bibtex-master-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: none;
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
     border-radius: var(--radius-pill);
-    padding: 4px 14px;
+    padding: 5px 14px;
     font-family: var(--font-sans);
+    font-size: 0.82rem;
     text-decoration: none;
     transition:
       color var(--transition-fast),
@@ -122,6 +299,223 @@ const labels = UI[lang].labels;
     color: var(--color-text);
     border-color: var(--color-text-muted);
     background: var(--color-surface-subtle);
-    border-bottom: 1px solid var(--color-text-muted);
+    border-bottom-color: var(--color-text-muted);
+  }
+
+  .metrics-card {
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 14px 18px;
+    margin: 0 0 22px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 26px;
+  }
+
+  .metric-item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .metric-item strong {
+    color: var(--color-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-item span {
+    color: var(--color-text-muted);
+  }
+
+  .metrics-sub {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-family: var(--font-sans);
+  }
+
+  .chip {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    border-radius: var(--radius-pill);
+    padding: 5px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .chip:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .chip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-family: var(--font-sans);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 210px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 8px 34px 8px 35px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+
+  .search-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 50%;
+  }
+
+  .search-clear:hover {
+    color: var(--color-text);
+    background: var(--color-surface-subtle);
+  }
+
+  .search-clear:focus-visible,
+  .sort-select:focus-visible,
+  .bibtex-master-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .sort-select {
+    padding: 8px 32px 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+  }
+
+  .sort-select:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  .sort-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+
+  .status-line {
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin: 4px 0 24px;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+  }
+
+  .empty-state[hidden] {
+    display: none;
   }
 </style>
