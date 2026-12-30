@@ -64,33 +64,6 @@ export const PUBLICATIONS_CONTENT: PublicationsContent = {
 }`,
     },
   ],
-  inProgress: [
-    {
-      id: "cifar10-abstention-2026",
-      title:
-        "Confidence and abstention of CIFAR-10 Wide ResNets under distribution shift",
-      authors: [
-        { name: "Owen Li Murphy", self: true },
-        { name: "佐治亚理工学院 CS 7643 团队" },
-      ],
-      venue: "佐治亚理工学院 CS 7643 深度学习课程 · 团队项目",
-      year: 2026,
-      dateSort: "2026-10",
-      citations: 0,
-      summary:
-        "比较标准训练与 AugMix 训练的 Wide ResNet 在 CIFAR-10-C 与 CIFAR-10.1 上的表现，评估模型在自然与合成分布偏移下的置信度校准误差、风险-覆盖率曲线及选择性弃权可靠性。",
-      status: "进行中",
-      categories: ["robustness"],
-      tags: ["深度学习", "分布偏移", "选择性预测"],
-      codeUrl: "https://github.com/owenmurphy2022/dl-neurips-bound",
-      bibtex: `@unpublished{murphy2026abstention,
-  title  = {Confidence and abstention of {CIFAR-10} {Wide ResNets} under distribution shift},
-  author = {Murphy, Owen Li},
-  year   = {2026},
-  note   = {Georgia Tech CS 7643 Deep Learning project, in progress},
-  url    = {https://github.com/owenmurphy2022/dl-neurips-bound}
-}`,
-    },
-  ],
+  inProgress: [],
   talks: [],
 };
