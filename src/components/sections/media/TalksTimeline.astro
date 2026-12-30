@@ -31,9 +31,9 @@ const typeFilters: { id: "all" | TalkType; label: string }[] = [
   data-status-selected={labels.talksShowingSelected}
   data-status-all={labels.talksShowingAll}
 >
-  <h1 class="talks-title" id="talks-title">
+  <h2 class="talks-title" id="talks-title">
     {labels.talksSelectedTitle}
-  </h1>
+  </h2>
   <p class="page-intro" id="talks-intro">
     {labels.talksSelectedIntro}
   </p>
@@ -323,8 +323,15 @@ const typeFilters: { id: "all" | TalkType; label: string }[] = [
     font-size: 2rem;
     font-weight: 700;
     line-height: 1.25;
+    padding: 0;
+    border: 0;
+    color: var(--color-text);
     text-transform: none;
     letter-spacing: normal;
+  }
+
+  .talks-page {
+    margin-top: 34px;
   }
 
   .page-intro {
