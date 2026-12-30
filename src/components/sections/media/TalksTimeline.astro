@@ -1,0 +1,636 @@
+---
+import type { TalkRecord, TalkType } from "@data/en/media";
+import { getLocaleFromPath } from "@i18n/utils";
+import { UI } from "@i18n/ui";
+
+interface Props {
+  talks: readonly TalkRecord[];
+}
+
+const { talks } = Astro.props;
+const lang = getLocaleFromPath(Astro.url.pathname);
+const labels = UI[lang].labels;
+const selectedCount = talks.filter((talk) => talk.selected).length;
+const typeFilters: { id: "all" | TalkType; label: string }[] = [
+  { id: "all", label: labels.talksAllTypes },
+  { id: "seminar", label: labels.talksTypeSeminar },
+  { id: "workshop", label: labels.talksTypeWorkshop },
+  { id: "keynote", label: labels.talksTypeKeynote },
+  { id: "media", label: labels.talksTypeMedia },
+];
+---
+
+<section
+  class="talks-page"
+  id="talks-root"
+  aria-labelledby="talks-title"
+  data-title-selected={labels.talksSelectedTitle}
+  data-title-all={labels.talksAllTitle}
+  data-intro-selected={labels.talksSelectedIntro}
+  data-intro-all={labels.talksAllIntro}
+  data-status-selected={labels.talksShowingSelected}
+  data-status-all={labels.talksShowingAll}
+>
+  <h1 class="talks-title" id="talks-title">
+    {labels.talksSelectedTitle}
+  </h1>
+  <p class="page-intro" id="talks-intro">
+    {labels.talksSelectedIntro}
+  </p>
+
+  <div class="scope-bar">
+    <div class="segmented" role="group" aria-label={labels.talksScopeAria}>
+      <button
+        type="button"
+        class="seg-btn"
+        data-scope="selected"
+        aria-pressed="true"
+      >
+        <span>{labels.talksScopeSelected}</span>
+        <span class="seg-count">{selectedCount}</span>
+      </button>
+      <button
+        type="button"
+        class="seg-btn"
+        data-scope="all"
+        aria-pressed="false"
+      >
+        <span>{labels.talksScopeAll}</span>
+        <span class="seg-count">{talks.length}</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="filter-pills"
+    id="type-pills"
+    role="group"
+    aria-label={labels.talksTypesAria}
+  >
+    {typeFilters.map((filter, index) => (
+      <button
+        type="button"
+        class="chip"
+        data-type={filter.id}
+        aria-pressed={index === 0}
+      >
+        {filter.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="controls-row">
+    <div class="search-box">
+      <svg
+        class="search-icon"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="8.5" cy="8.5" r="5.75"></circle>
+        <path d="m13 13 4.2 4.2" stroke-linecap="round"></path>
+      </svg>
+      <input
+        type="search"
+        id="talk-search"
+        class="search-input"
+        autocomplete="off"
+        placeholder={labels.talksSearchPlaceholder}
+        aria-label={labels.talksSearchAria}
+      />
+      <button
+        type="button"
+        class="search-clear"
+        id="search-clear"
+        aria-label={labels.talksClearSearch}
+        hidden
+      >
+        ×
+      </button>
+    </div>
+
+    <select
+      id="talk-sort"
+      class="sort-select"
+      aria-label={labels.talksSortAria}
+    >
+      <option value="newest">{labels.talksSortNewest}</option>
+      <option value="oldest">{labels.talksSortOldest}</option>
+    </select>
+  </div>
+
+  <p class="status-line" id="talk-status" aria-live="polite">
+    {labels.talksShowingSelected
+      .replace("{count}", String(selectedCount))
+      .replace("{total}", String(selectedCount))}
+  </p>
+
+  <ul class="talks-list" id="talks-list">
+    {talks.map((talk) => (
+      <li
+        class="talk-row"
+        data-date-sort={talk.dateSort}
+        data-selected={String(talk.selected)}
+        data-type={talk.type}
+        data-search={`${talk.venue} ${talk.title} ${talk.note ?? ""} ${talk.date} ${talk.dateSort}`}
+        data-last-visible={String(talk.selected && selectedCount === 1)}
+        hidden={!talk.selected}
+      >
+        <span class="talk-date">{talk.date}</span>
+        <div class="talk-content">
+          <strong class="talk-venue">{talk.venue}</strong> —{" "}
+          <em class="talk-title">{talk.title}</em>
+          {talk.note && (
+            <>
+              , <span class="talk-note">{talk.note}</span>
+            </>
+          )}
+          {talk.links.length > 0 && (
+            <>
+              {" "}
+              <span class="talk-links">
+                (
+                {talk.links.map((link, index) => (
+                  <>
+                    {index > 0 && <span class="sep">/</span>}
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                    </a>
+                  </>
+                ))}
+                )
+              </span>
+            </>
+          )}
+          <span
+            class="featured-dot"
+            data-featured-dot
+            title={labels.talksFootnote}
+            aria-label={labels.talksFootnote}
+            hidden
+          />
+        </div>
+      </li>
+    ))}
+    <li class="empty-state" id="talks-empty" hidden>
+      {labels.talksEmpty}
+    </li>
+  </ul>
+
+  <div class="talks-footnote" id="talks-footnote" hidden>
+    <span class="featured-dot" aria-hidden="true"></span>
+    <span>{labels.talksFootnote}</span>
+  </div>
+</section>
+
+<script>
+  const scopeButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-scope]");
+  const typeButtons = document.querySelectorAll<HTMLButtonElement>(
+    "#type-pills [data-type]",
+  );
+  const list = document.querySelector<HTMLUListElement>("#talks-list");
+  const root = document.querySelector<HTMLElement>("#talks-root");
+  const searchInput = document.querySelector<HTMLInputElement>("#talk-search");
+  const searchClear =
+    document.querySelector<HTMLButtonElement>("#search-clear");
+  const sortSelect = document.querySelector<HTMLSelectElement>("#talk-sort");
+  const status = document.querySelector<HTMLParagraphElement>("#talk-status");
+  const title = document.querySelector<HTMLHeadingElement>("#talks-title");
+  const intro = document.querySelector<HTMLParagraphElement>("#talks-intro");
+  const empty = document.querySelector<HTMLLIElement>("#talks-empty");
+  const footnote = document.querySelector<HTMLDivElement>("#talks-footnote");
+
+  if (
+    list &&
+    root &&
+    searchInput &&
+    searchClear &&
+    sortSelect &&
+    status &&
+    title &&
+    intro &&
+    empty &&
+    footnote
+  ) {
+    const talkRows = Array.from(
+      list.querySelectorAll<HTMLLIElement>(".talk-row"),
+    );
+    const selectedTotal = talkRows.filter(
+      (row) => row.dataset.selected === "true",
+    ).length;
+    const allTotal = talkRows.length;
+    let scope: "selected" | "all" = "selected";
+    let type = "all";
+
+    const applyFilters = () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const sortedRows = [...talkRows].sort((a, b) => {
+        const order = (a.dataset.dateSort ?? "").localeCompare(
+          b.dataset.dateSort ?? "",
+        );
+        return sortSelect.value === "newest" ? -order : order;
+      });
+
+      for (const row of sortedRows) {
+        list.append(row);
+        const matchesScope = scope === "all" || row.dataset.selected === "true";
+        const matchesType = type === "all" || row.dataset.type === type;
+        const matchesSearch = (row.dataset.search ?? "")
+          .toLocaleLowerCase()
+          .includes(query);
+        row.hidden = !(matchesScope && matchesType && matchesSearch);
+
+        const marker = row.querySelector<HTMLElement>("[data-featured-dot]");
+        if (marker)
+          marker.hidden = !(scope === "all" && row.dataset.selected === "true");
+      }
+
+      const visibleCount = sortedRows.filter((row) => !row.hidden).length;
+      const visibleRows = sortedRows.filter((row) => !row.hidden);
+      const lastVisible = visibleRows[visibleRows.length - 1];
+      for (const row of sortedRows) {
+        row.dataset.lastVisible = String(row === lastVisible);
+      }
+      const total = scope === "selected" ? selectedTotal : allTotal;
+      const localizedTemplate =
+        scope === "selected"
+          ? root.dataset.statusSelected
+          : root.dataset.statusAll;
+      status.textContent = (localizedTemplate ?? "")
+        .replace("{count}", String(visibleCount))
+        .replace("{total}", String(total));
+      title.textContent =
+        scope === "selected"
+          ? (root.dataset.titleSelected ?? "")
+          : (root.dataset.titleAll ?? "");
+      intro.textContent =
+        scope === "selected"
+          ? (root.dataset.introSelected ?? "")
+          : (root.dataset.introAll ?? "");
+      empty.hidden = visibleCount > 0;
+      footnote.hidden = scope !== "all";
+      searchClear.hidden = searchInput.value.length === 0;
+      for (const button of scopeButtons) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.scope === scope),
+        );
+      }
+    };
+
+    for (const button of scopeButtons) {
+      button.addEventListener("click", () => {
+        scope = button.dataset.scope === "all" ? "all" : "selected";
+        applyFilters();
+      });
+    }
+
+    for (const button of typeButtons) {
+      button.addEventListener("click", () => {
+        type = button.dataset.type ?? "all";
+        for (const typeButton of typeButtons) {
+          typeButton.setAttribute(
+            "aria-pressed",
+            String(typeButton === button),
+          );
+        }
+        applyFilters();
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      applyFilters();
+    });
+    sortSelect.addEventListener("change", applyFilters);
+    applyFilters();
+  }
+</script>
+
+<style>
+  .talks-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .page-intro {
+    max-width: 68ch;
+    margin: 6px 0 22px;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+
+  .scope-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 0 0 14px;
+    font-family: var(--font-sans);
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-subtle);
+  }
+
+  .seg-btn,
+  .chip {
+    border: 1px solid transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .seg-btn {
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    background: none;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .seg-btn:hover,
+  .chip:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .seg-btn:focus-visible,
+  .chip:focus-visible,
+  .search-clear:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .seg-count {
+    margin-left: 4px;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-family: var(--font-sans);
+  }
+
+  .chip {
+    padding: 4px 13px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-pill);
+    background: none;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-family: var(--font-sans);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 210px;
+  }
+
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 7px 34px 7px 35px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-input:focus,
+  .sort-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+
+  .search-clear {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    padding: 2px 6px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .search-clear:hover {
+    background: var(--color-surface-subtle);
+    color: var(--color-text);
+  }
+
+  .sort-select {
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .status-line {
+    margin: 4px 0 22px;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+  }
+
+  .talks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .talk-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: baseline;
+    padding: 2px 0;
+  }
+
+  .talk-date {
+    padding-top: 2px;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .talk-content {
+    min-width: 0;
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.56;
+  }
+
+  .talk-venue {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .talk-title,
+  .talk-note {
+    color: var(--color-text);
+  }
+
+  .talk-title {
+    font-style: italic;
+  }
+
+  .talk-links {
+    color: var(--color-text-muted);
+    font-family: var(--font-serif);
+    white-space: normal;
+  }
+
+  .talk-links a {
+    color: var(--color-accent);
+  }
+
+  .sep {
+    margin: 0 3px;
+    color: var(--color-text-muted);
+  }
+
+  .featured-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    vertical-align: middle;
+    opacity: 0.85;
+  }
+
+  .empty-state {
+    padding: 32px 20px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .talks-footnote {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+  }
+
+  .talks-footnote .featured-dot {
+    margin-right: 2px;
+    margin-left: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .talk-row {
+      grid-template-columns: 1fr;
+      row-gap: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .talk-row[data-last-visible="true"] {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .talk-date {
+      font-size: 0.78rem;
+    }
+  }
+</style>

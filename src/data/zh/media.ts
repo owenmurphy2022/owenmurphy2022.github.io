@@ -23,6 +23,50 @@ export const MEDIA_CONTENT: MediaContent = {
       ],
     },
   ],
+  talks: [
+    {
+      dateSort: "2026-03",
+      date: "2026年3月",
+      selected: true,
+      type: "media",
+      venue: "抖音与小红书",
+      title: "区块链技术解析与架构设计",
+      note: "中国各大平台累计观看量超过 20 万次",
+      links: [
+        {
+          kind: "video",
+          label: "视频",
+          href: "https://www.douyin.com/user/self?from_tab_name=main&modal_id=7620062047056743731",
+        },
+        {
+          kind: "social",
+          label: "小红书",
+          href: "https://www.rednote.com/discovery/item/69bfe738000000002102d1bc?xsec_token=AB9Ejr8SjTOOD2pcwT1TlkptUKg7ctoh3UIVzn6vcEFAk=&xsec_source=pc_user",
+        },
+      ],
+    },
+    {
+      dateSort: "2025-11",
+      date: "2025年11月",
+      selected: false,
+      type: "media",
+      venue: "成为博学者之旅",
+      title: "跨学科自学数学、分布式系统与中文的方法论",
+      note: "中英文科普系列单集",
+      links: [
+        {
+          kind: "video",
+          label: "视频",
+          href: "https://www.youtube.com/@owenmurphy2022/featured",
+        },
+        {
+          kind: "podcast",
+          label: "播客",
+          href: "https://podcasts.apple.com/us/podcast/owen-murphy/id1812550142",
+        },
+      ],
+    },
+  ],
   seriesTitle: "成为博学者之旅",
   seriesDescription:
     "一档关于跨学科学习的科普视频系列，以中英文发布于 YouTube、Instagram Reels、TikTok、小红书和视频号。",
