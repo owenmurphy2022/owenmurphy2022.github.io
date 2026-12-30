@@ -1,123 +1,368 @@
 ---
 import type { PublicationEntry } from "@data/en/publications";
-import { getLocaleFromPath } from "@i18n/utils";
-import EntryItem from "@components/ui/EntryItem.astro";
-import Tag from "@components/ui/Tag.astro";
-import TodoNote from "@components/ui/TodoNote.astro";
 
 interface Props {
   entry: PublicationEntry;
+  lang: "en" | "zh";
+  labels: Record<string, string>;
 }
 
-const { entry } = Astro.props;
-const lang = getLocaleFromPath(Astro.url.pathname);
+const { entry, lang, labels } = Astro.props;
+const primaryHref = entry.arxivUrl ?? entry.paperUrl ?? entry.codeUrl;
+const searchText = [
+  entry.title,
+  entry.venue,
+  entry.summary,
+  ...entry.authors.map((author) => author.name),
+  ...entry.tags,
+].join(" ");
+const actions: { href: string; label: string }[] = [];
+if (entry.arxivUrl) actions.push({ href: entry.arxivUrl, label: "arXiv" });
+if (entry.paperUrl) {
+  actions.push({ href: entry.paperUrl, label: labels.publicationsPaper });
+}
+if (entry.codeUrl) {
+  actions.push({ href: entry.codeUrl, label: labels.publicationsCode });
+}
 ---
 
-<EntryItem title={entry.title}>
-  <Fragment slot="meta">
-    {entry.venue}
-    {entry.coAuthors && (
-      <>
-        {" "}
-        &nbsp;·&nbsp;{" "}
-        {entry.coAuthorsTodo ? (
-          <TodoNote>{entry.coAuthors}</TodoNote>
-        ) : (
-          entry.coAuthors
-        )}
-      </>
-    )}
-  </Fragment>
-
-  <p class="small">{entry.summary}</p>
-
-  <div class="tags">
-    <Tag variant="status">{entry.status}</Tag>
-    {entry.tags.map((tag) => (
-      <Tag>{tag}</Tag>
-    ))}
-  </div>
-
-  <div class="pub-actions">
-    {entry.linkHref && entry.linkLabel && (
-      <a class="small" href={entry.linkHref}>
-        {entry.linkTodo ? (
-          <TodoNote>{entry.linkLabel}</TodoNote>
-        ) : (
-          entry.linkLabel
-        )}
-      </a>
-    )}
-
+<article
+  class="paper-card"
+  data-categories={entry.categories.join(" ")}
+  data-citations={entry.citations}
+  data-date={entry.dateSort}
+  data-search={searchText}
+>
+  <div class="paper-body">
+    <h2 class="paper-title">
+      {primaryHref ? (
+        <a href={primaryHref} target="_blank" rel="noopener noreferrer">
+          {entry.title}
+        </a>
+      ) : (
+        entry.title
+      )}
+    </h2>
+    <p class="paper-authors">
+      {entry.authors.map((author, index) => (
+        <>
+          {index > 0 && ", "}
+          {author.self ? <strong>{author.name}</strong> : author.name}
+        </>
+      ))}
+    </p>
+    <div class="paper-meta">
+      <span class="paper-venue">
+        {entry.venue}, {entry.year}
+      </span>
+      <span class="cite-badge">
+        {entry.citations.toLocaleString(lang === "zh" ? "zh-CN" : "en-US")}{" "}
+        {lang === "zh"
+          ? labels.publicationsCitationsZh
+          : labels.publicationsCitationsEn}
+      </span>
+      <span class="status-badge">{entry.status}</span>
+    </div>
+    <div class="paper-actions" aria-label={labels.publicationsActions}>
+      {actions.map((action, index) => (
+        <>
+          {index > 0 && (
+            <span class="sep" aria-hidden="true">
+              /
+            </span>
+          )}
+          <a href={action.href} target="_blank" rel="noopener noreferrer">
+            {action.label}
+          </a>
+        </>
+      ))}
+      {entry.bibtex && (
+        <>
+          {actions.length > 0 && (
+            <span class="sep" aria-hidden="true">
+              /
+            </span>
+          )}
+          <button
+            type="button"
+            class="action-btn"
+            data-toggle-bib={entry.id}
+            data-label-show={labels.publicationsBibtexToggle}
+            data-label-hide={labels.publicationsBibtexHide}
+            aria-expanded="false"
+            aria-controls={`bib-${entry.id}`}
+          >
+            {labels.publicationsBibtexToggle}
+          </button>
+        </>
+      )}
+    </div>
+    <p class="paper-summary">{entry.summary}</p>
+    <div class="paper-tags" aria-label={labels.publicationsTopics}>
+      {entry.tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
     {entry.bibtex && (
-      <button
-        type="button"
-        class="bibtex-btn small"
-        data-bibtex={entry.bibtex}
-        data-locale={lang}
-      >
-        {lang === "en" ? "Copy BibTeX" : "复制 BibTeX"}
-      </button>
+      <div class="bibtex-drawer" id={`bib-${entry.id}`} hidden>
+        <div class="bibtex-drawer-head">
+          <span>BibTeX</span>
+          <button
+            type="button"
+            class="copy-bib-btn"
+            data-copy-bib={entry.id}
+            data-copied-label={labels.publicationsBibtexCopied}
+          >
+            {labels.publicationsCopyBibtex}
+          </button>
+        </div>
+        <pre><code>{entry.bibtex}</code></pre>
+      </div>
     )}
   </div>
-</EntryItem>
+</article>
 
 <style>
-  .tags {
-    margin: 6px 0 6px;
+  .paper-card {
+    display: block;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .pub-actions {
+  .paper-card:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .paper-body {
+    min-width: 0;
+  }
+
+  .paper-title {
+    margin: 0 0 5px;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--color-accent);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .paper-title a {
+    color: var(--color-accent);
+    border-bottom: 1px solid transparent;
+  }
+
+  .paper-title a:hover {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .paper-authors {
+    margin: 0 0 4px;
+    font-family: var(--font-serif);
+    font-size: 0.94rem;
+    color: var(--color-text);
+  }
+
+  .paper-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
     align-items: center;
-    margin-top: 8px;
-    font-family: var(--font-sans);
+    gap: 6px 10px;
+    margin: 0 0 6px;
+    font-size: 0.9rem;
   }
 
-  .bibtex-btn {
+  .paper-venue {
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  .cite-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    background: var(--color-surface-subtle);
+    white-space: nowrap;
+  }
+
+  .paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 6px 0 10px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+  }
+
+  .paper-actions .sep {
+    color: var(--color-text-muted);
+    opacity: 0.6;
+    user-select: none;
+  }
+
+  .action-btn {
     background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--color-accent);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition-fast);
+  }
+
+  .action-btn:hover {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .action-btn:focus-visible,
+  .copy-bib-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .paper-summary {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: var(--color-text);
+  }
+
+  .paper-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    padding: 1px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+  }
+
+  .bibtex-drawer {
+    margin-top: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-subtle);
+    overflow: hidden;
+  }
+
+  .bibtex-drawer[hidden] {
+    display: none;
+  }
+
+  .bibtex-drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .copy-bib-btn {
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
     border-radius: var(--radius-pill);
     padding: 2px 10px;
-    font: inherit;
-    font-size: 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
     cursor: pointer;
     transition:
       color var(--transition-fast),
-      border-color var(--transition-fast),
-      background-color var(--transition-fast);
+      border-color var(--transition-fast);
   }
 
-  .bibtex-btn:hover {
+  .copy-bib-btn:hover {
     color: var(--color-text);
     border-color: var(--color-text-muted);
-    background: var(--color-surface-subtle);
+  }
+
+  .copy-bib-btn.copied {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .bibtex-drawer pre {
+    margin: 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--color-text);
   }
 </style>
 
 <script>
-  document.addEventListener("click", async (e) => {
-    const target = e.target as HTMLElement | null;
-    const btn = target?.closest<HTMLButtonElement>(".bibtex-btn");
-    if (!btn) return;
+  document.addEventListener("click", async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
-    const bibtex = btn.dataset.bibtex;
+    const toggle = target.closest<HTMLButtonElement>("[data-toggle-bib]");
+    if (toggle) {
+      const drawerId = toggle.getAttribute("aria-controls");
+      const drawer = drawerId ? document.getElementById(drawerId) : null;
+      if (!drawer) return;
+      drawer.hidden = !drawer.hidden;
+      toggle.setAttribute("aria-expanded", String(!drawer.hidden));
+      toggle.textContent = drawer.hidden
+        ? (toggle.dataset.labelShow ?? "bibtex")
+        : (toggle.dataset.labelHide ?? "hide bibtex");
+      return;
+    }
+
+    const copyButton = target.closest<HTMLButtonElement>("[data-copy-bib]");
+    if (!copyButton) return;
+    const bibtex = copyButton
+      .closest(".bibtex-drawer")
+      ?.querySelector("code")?.textContent;
     if (!bibtex) return;
 
     try {
       await navigator.clipboard.writeText(bibtex);
-      const originalText = btn.textContent;
-      btn.textContent = btn.dataset.locale === "en" ? "Copied!" : "已复制！";
-      btn.style.color = "var(--color-accent)";
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.style.color = "";
-      }, 2000);
-    } catch (err) {
-      console.error("Failed to copy BibTeX:", err);
+      const originalLabel = copyButton.textContent;
+      copyButton.textContent = copyButton.dataset.copiedLabel ?? "Copied!";
+      copyButton.classList.add("copied");
+      window.setTimeout(() => {
+        copyButton.textContent = originalLabel;
+        copyButton.classList.remove("copied");
+      }, 1800);
+    } catch (error) {
+      console.error("Failed to copy BibTeX:", error);
     }
   });
 </script>

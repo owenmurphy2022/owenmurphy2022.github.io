@@ -123,7 +123,13 @@ export function buildPublicationsJsonLd(
   lang: Locale = "en",
 ): readonly JsonLdObject[] {
   const content = getContent(lang).publications;
-  const allPapers = [...content.underReview, ...content.inProgress];
+  const allPapers = [
+    ...content.published,
+    ...content.underReview,
+    ...content.manuscripts,
+    ...content.inProgress,
+    ...content.talks,
+  ];
 
   return [
     {
@@ -137,11 +143,17 @@ export function buildPublicationsJsonLd(
       headline: paper.title,
       name: paper.title,
       abstract: paper.summary,
-      author: { "@id": PERSON_ID },
+      author: paper.authors.map((author) =>
+        author.self
+          ? { "@id": PERSON_ID }
+          : { "@type": "Person", name: author.name },
+      ),
       keywords: paper.tags.join(", "),
       creativeWorkStatus: paper.status,
-      ...(paper.linkHref && !paper.linkTodo && paper.linkHref !== "#"
-        ? { url: paper.linkHref }
+      datePublished: String(paper.year),
+      isPartOf: { "@type": "CreativeWork", name: paper.venue },
+      ...(paper.arxivUrl || paper.paperUrl || paper.codeUrl
+        ? { url: paper.arxivUrl ?? paper.paperUrl ?? paper.codeUrl }
         : {}),
     })),
   ];
