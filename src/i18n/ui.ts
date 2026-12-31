@@ -92,7 +92,7 @@ export const UI: Record<Locale, UiStrings> = {
       publicationsHIndex: "h-index",
       publicationsI10Index: "i10-index",
       publicationsMetricsNote:
-        "Synced manually from Google Scholar · 0 citations displayed explicitly",
+        "Automatically synced monthly from Google Scholar via GitHub Actions",
       publicationsScholarProfile: "Google Scholar profile",
       publicationsScholarLink: "Google Scholar →",
       publicationsFilterAria: "Filter papers by topic",
@@ -217,7 +217,7 @@ export const UI: Record<Locale, UiStrings> = {
       publicationsHIndex: "h-index",
       publicationsI10Index: "i10-index",
       publicationsMetricsNote:
-        "数据同步自 Google 学术搜索 · 0 次引用也会明确显示",
+        "每月通过 GitHub Actions 自动同步 Google 学术搜索数据",
       publicationsScholarProfile: "Google 学术搜索主页",
       publicationsScholarLink: "Google 学术搜索 →",
       publicationsFilterAria: "按主题筛选论文",

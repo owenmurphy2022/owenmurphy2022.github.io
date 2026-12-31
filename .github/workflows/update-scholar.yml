@@ -1,0 +1,36 @@
+name: Update Scholar Metrics
+
+on:
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-scholar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+
+      - name: Fetch and update Google Scholar metrics
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          python3 scripts/update_scholar.py \
+            --mode serpapi \
+            --author-id A667B6MAAAAJ \
+            --out src/data/scholar.json
+
+      - name: Commit and push substantive changes
+        run: |
+          git diff --quiet -- src/data/scholar.json && exit 0
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/scholar.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update Scholar metrics"
+          git push origin HEAD
