@@ -53,7 +53,8 @@ if (entry.codeUrl) {
     </p>
     <div class="paper-meta">
       <span class="paper-venue">
-        {entry.venue}, {entry.year}
+        {entry.venue}
+        {entry.year > 0 && `, ${entry.year}`}
       </span>
       <span class="cite-badge">
         {entry.citations.toLocaleString(lang === "zh" ? "zh-CN" : "en-US")}{" "}

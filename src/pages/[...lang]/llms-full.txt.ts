@@ -3,6 +3,8 @@ import { SITE } from "@config/site";
 import { FEATURES } from "@config/features";
 import { getContent } from "@data";
 import { getLocaleStaticPaths, type Locale } from "@i18n/config";
+import scholarData from "@data/scholar.json";
+import { mergePublications } from "@lib/publications/merge";
 
 export const prerender = true;
 
@@ -19,6 +21,17 @@ export const GET: APIRoute = ({ params }) => {
   );
   const visibleHackathons = content.projects.hackathons.filter(
     (h) => !h.featureFlag || FEATURES[h.featureFlag],
+  );
+  const { papers } = mergePublications(
+    [
+      ...content.publications.published,
+      ...content.publications.underReview,
+      ...content.publications.manuscripts,
+      ...content.publications.inProgress,
+      ...content.publications.talks,
+    ],
+    scholarData,
+    lang,
   );
 
   const sections: string[] = [
@@ -43,20 +56,9 @@ export const GET: APIRoute = ({ params }) => {
     `**${zh ? "数学基础" : "Mathematical Foundations"}**: ${content.research.foundations}`,
     "",
     zh ? "## 论文与进行中的研究" : "## Publications & Works in Progress",
-    zh ? "### 审稿中" : "### Under Review",
-    ...content.publications.underReview.map(
+    ...papers.map(
       (p) =>
-        `- **${p.title}** (${p.venue}) — ${p.summary} [${p.tags.join(", ")}]`,
-    ),
-    ...content.publications.manuscripts.map(
-      (p) =>
-        `- **${p.title}** (${p.venue}) — ${p.summary} [${p.tags.join(", ")}]`,
-    ),
-    "",
-    zh ? "### 进行中" : "### In Progress",
-    ...content.publications.inProgress.map(
-      (p) =>
-        `- **${p.title}** (${p.venue}) — ${p.summary} [${p.tags.join(", ")}]`,
+        `- **${p.title}** (${p.venue}${p.year > 0 ? `, ${p.year}` : ""}) — ${p.summary} [${p.tags.join(", ")}]${p.arxivUrl ? ` (${p.arxivUrl})` : p.paperUrl ? ` (${p.paperUrl})` : ""}`,
     ),
     "",
     zh ? "## 项目" : "## Projects",
