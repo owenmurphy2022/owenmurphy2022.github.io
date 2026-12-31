@@ -7,6 +7,7 @@ import { getLocaleStaticPaths, type Locale } from "@i18n/config";
 import { UI } from "@i18n/ui";
 import { localePath } from "@i18n/utils";
 import PublicationItem from "@components/sections/publications/PublicationItem.astro";
+import scholarData from "@data/scholar.json";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -22,13 +23,29 @@ const papers = [
   ...content.inProgress,
   ...content.talks,
 ];
-const sortedPapers = [...papers].sort(
+const scholarPapers = new Map(
+  Object.entries(scholarData.papers ?? {}).map(([title, citations]) => [
+    title.trim().toLocaleLowerCase(),
+    citations,
+  ]),
+);
+const syncedPapers = papers.map((paper) => {
+  const scholarCitation = scholarPapers.get(
+    paper.title.trim().toLocaleLowerCase(),
+  );
+  const citations =
+    typeof scholarCitation === "number" && Number.isFinite(scholarCitation)
+      ? scholarCitation
+      : paper.citations;
+  return { ...paper, citations };
+});
+const sortedPapers = [...syncedPapers].sort(
   (a, b) => b.citations - a.citations || b.dateSort.localeCompare(a.dateSort),
 );
 const citationCounts = papers
   .map((paper) => paper.citations)
   .sort((a, b) => b - a);
-const metrics = {
+const fallbackMetrics = {
   total: citationCounts.reduce((sum, citations) => sum + citations, 0),
   hIndex: citationCounts.reduce(
     (hIndex, citations, index) => (citations >= index + 1 ? index + 1 : hIndex),
@@ -36,6 +53,27 @@ const metrics = {
   ),
   i10Index: citationCounts.filter((citations) => citations >= 10).length,
 };
+const metrics = {
+  total:
+    typeof scholarData.totalCitations === "number" &&
+    Number.isFinite(scholarData.totalCitations)
+      ? scholarData.totalCitations
+      : fallbackMetrics.total,
+  hIndex:
+    typeof scholarData.hIndex === "number" &&
+    Number.isFinite(scholarData.hIndex)
+      ? scholarData.hIndex
+      : fallbackMetrics.hIndex,
+  i10Index:
+    typeof scholarData.i10Index === "number" &&
+    Number.isFinite(scholarData.i10Index)
+      ? scholarData.i10Index
+      : fallbackMetrics.i10Index,
+};
+const syncDate =
+  typeof scholarData.updatedAt === "string"
+    ? scholarData.updatedAt.slice(0, 10)
+    : "";
 const scholarUrl = `https://scholar.google.com/citations?user=A667B6MAAAAJ&hl=${lang === "zh" ? "zh-CN" : "en"}`;
 const resultLabel = labels.publicationsShowing
   .replace("{count}", String(papers.length))
@@ -85,7 +123,10 @@ const resultLabel = labels.publicationsShowing
       </div>
     </div>
     <div class="metrics-sub">
-      <span>{labels.publicationsMetricsNote}</span>
+      <span>
+        {labels.publicationsMetricsNote}
+        {syncDate && ` · ${syncDate}`}
+      </span>
       <a href={scholarUrl} target="_blank" rel="noopener noreferrer">
         {labels.publicationsScholarLink}
       </a>
