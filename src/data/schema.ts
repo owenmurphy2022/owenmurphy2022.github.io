@@ -3,6 +3,8 @@ import { FEATURES } from "@config/features";
 import { getContent } from "@data";
 import { localePath } from "@i18n/utils";
 import type { Locale } from "@i18n/config";
+import scholarData from "@data/scholar.json";
+import { mergePublications } from "@lib/publications/merge";
 
 export type JsonLdObject = Record<string, unknown>;
 
@@ -123,13 +125,17 @@ export function buildPublicationsJsonLd(
   lang: Locale = "en",
 ): readonly JsonLdObject[] {
   const content = getContent(lang).publications;
-  const allPapers = [
-    ...content.published,
-    ...content.underReview,
-    ...content.manuscripts,
-    ...content.inProgress,
-    ...content.talks,
-  ];
+  const { papers } = mergePublications(
+    [
+      ...content.published,
+      ...content.underReview,
+      ...content.manuscripts,
+      ...content.inProgress,
+      ...content.talks,
+    ],
+    scholarData,
+    lang,
+  );
 
   return [
     {
@@ -138,7 +144,7 @@ export function buildPublicationsJsonLd(
       name: `${content.title} — ${SITE.name}`,
       about: { "@id": PERSON_ID },
     },
-    ...allPapers.map((paper) => ({
+    ...papers.map((paper) => ({
       "@type": "ScholarlyArticle",
       headline: paper.title,
       name: paper.title,
