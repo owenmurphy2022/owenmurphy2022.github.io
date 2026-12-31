@@ -10,6 +10,7 @@ import Card from "@components/ui/Card.astro";
 import EntryItem from "@components/ui/EntryItem.astro";
 import Tag from "@components/ui/Tag.astro";
 import TodoNote from "@components/ui/TodoNote.astro";
+import TalksTimeline from "@components/sections/media/TalksTimeline.astro";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -37,6 +38,8 @@ const labels = UI[lang].labels;
   {content.featuredTalks.map((talk) => (
     <FeaturedTalkCard talk={talk} />
   ))}
+
+  <TalksTimeline talks={content.talks} />
 
   <h2>{labels.series}</h2>
   <Card>

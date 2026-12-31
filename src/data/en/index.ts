@@ -25,9 +25,16 @@ import type { CourseStatus } from "./teaching";
 import type { LifeCategory } from "./life";
 import type { MemberRole } from "./group";
 import type { TimelineCategory } from "./timeline";
+import type { TalkLink, TalkType } from "./media";
 
 type PreservedStrings =
-  FeatureFlag | CourseStatus | LifeCategory | MemberRole | TimelineCategory;
+  | FeatureFlag
+  | CourseStatus
+  | LifeCategory
+  | MemberRole
+  | TimelineCategory
+  | TalkLink["kind"]
+  | TalkType;
 
 export const CONTENT = {
   home,
